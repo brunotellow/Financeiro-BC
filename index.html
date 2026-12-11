@@ -271,7 +271,7 @@ async function loadDashboard(){
     : "Nenhum gasto previsto pendente para este mês.";
   document.getElementById("previstos").innerHTML=previstosMes.length
     ? `<table><thead><tr><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Parcela</th><th>Categoria</th><th>Ação</th></tr></thead><tbody>${previstosMes.map(p=>{
-        const matchParcela=String(p.observacao||"").match(/Parcela\\s+(\\d+)\\s+de\\s+(\\d+)/i);
+        const matchParcela=String(p.observacao||"").match(/Parcela\s+(\d+)\s+de\s+(\d+)/i);
         const parcela=p.parcelado&&p.parcela_atual&&p.total_parcelas?`${p.parcela_atual}/${p.total_parcelas}`:(matchParcela?`${matchParcela[1]}/${matchParcela[2]}`:"—");
         const cat=String(p.categoria||"Outros"); const cor=categoryColor(cat); return `<tr><td><span class="mov-arrow saida">↓</span> ${esc(p.descricao)}</td><td class="negative">- ${money(p.valor)}</td><td>${new Date(p.data_prevista+"T12:00:00").toLocaleDateString("pt-BR")}</td><td>${parcela}</td><td><span class="categoria-tag" style="background:${cor}">${esc(categoryLabel(cat))}</span></td><td><button onclick="confirmarGastoPrevisto(${p.id})">Pago</button></td></tr>`;
       }).join("")}</tbody></table>`
