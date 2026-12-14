@@ -373,7 +373,7 @@ function renderLancamentos(){
   const rows=window.lancamentosMes||[];
   const filtro=document.getElementById("filtroCategoria")?.value||"";
   const lancamentosMes=rows.filter(r=>!filtro||String(r.categoria||"Outros")===filtro);
-  const mostrarReceitas=["receita","receitas","clientes"].includes(String(filtro).toLowerCase());
+  const mostrarReceitas=Boolean(filtro)&&lancamentosMes.some(r=>r.tipo==="entrada");
   const totalFiltrado=lancamentosMes.filter(r=>mostrarReceitas?r.tipo==="entrada":r.tipo==="saida").reduce((s,r)=>s+Number(r.valor||0),0);
   const label=document.getElementById("totalLancamentosLabel");
   const valor=document.getElementById("totalLancamentosValor");
