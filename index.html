@@ -139,7 +139,7 @@ const categoryColors={
   cuidados_pessoais:"#B46AC8",lazer:"#C979B5","bem estar":"#B56FC7",carro:"#557BC4",
   "fast-food":"#FF0000","fast food":"#FF0000",fastfood:"#FF0000",
   estudos:"#000000",
-  outros:"#E09A4F"
+  clientes:"#2878C7",outros:"#E09A4F"
 };
 const categoryColor=c=>{const key=String(c||"outros").toLowerCase().trim();return categoryColors[key]||"#E09A4F";};
 const categoryLabel=c=>{
@@ -148,7 +148,7 @@ const categoryLabel=c=>{
     doação:"Doação",doacoes:"Doação",saude:"Saúde",saúde:"Saúde",
     transferencia:"Transferência",transferência:"Transferência",alimentacao:"Alimentação",
     alimentação:"Alimentação",gasolina:"Gasolina",combustivel:"Gasolina",combustível:"Gasolina",
-    charlotte:"Charlotte",receita:"Receita","cuidados pessoais":"Cuidados pessoais",cuidados_pessoais:"Cuidados pessoais"};
+    charlotte:"Charlotte",receita:"Receita","cuidados pessoais":"Cuidados pessoais",cuidados_pessoais:"Cuidados pessoais",clientes:"Clientes"};
   return labels[key]||c;
 };
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
@@ -373,7 +373,7 @@ function renderLancamentos(){
   const rows=window.lancamentosMes||[];
   const filtro=document.getElementById("filtroCategoria")?.value||"";
   const lancamentosMes=rows.filter(r=>!filtro||String(r.categoria||"Outros")===filtro);
-  const mostrarReceitas=String(filtro).toLowerCase()==="receita";
+  const mostrarReceitas=["receita","receitas","clientes"].includes(String(filtro).toLowerCase());
   const totalFiltrado=lancamentosMes.filter(r=>mostrarReceitas?r.tipo==="entrada":r.tipo==="saida").reduce((s,r)=>s+Number(r.valor||0),0);
   const label=document.getElementById("totalLancamentosLabel");
   const valor=document.getElementById("totalLancamentosValor");
